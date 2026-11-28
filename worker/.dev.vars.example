@@ -1,0 +1,10 @@
+# Copy to .dev.vars for `wrangler dev` (never commit .dev.vars).
+DATABASE_URL=postgresql://genix:genix@localhost:5432/genix
+JWT_SECRET=dev-only-change-me-dev-only-change-me-0123456789
+ROOM_PASSWORD_PEPPER=dev-only-pepper-dev-only-pepper-0123456789
+CLIENT_ORIGINS=http://localhost:5173
+ENVIRONMENT=development
+COOKIE_SAMESITE=lax
+COOKIE_SECURE=false
+# Local Postgres is reached through scripts/local-neon-proxy.mjs (see README). Remove for real Neon.
+LOCAL_NEON_PROXY=http://127.0.0.1:4444/sql

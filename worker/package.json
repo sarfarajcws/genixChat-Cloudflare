@@ -1,0 +1,38 @@
+{
+  "name": "genix-chat-worker",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Genix Chat V3 backend on Cloudflare Workers (Hono + Durable Objects + Neon).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:verify": "node scripts/verify-db.mjs",
+    "cf-typegen": "wrangler types"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.1",
+    "@noble/hashes": "^2.4.0",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23",
+    "jose": "^6.2.18",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "argon2": "^0.45.2",
+    "pg": "^8.23.1",
+    "socket.io-client": "^4.8.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.168.0",
+    "ws": "^8.23.0"
+  }
+}

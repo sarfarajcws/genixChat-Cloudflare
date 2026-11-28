@@ -1,0 +1,33 @@
+{
+  // Genix Chat V3 backend on Cloudflare Workers (Free plan compatible).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "genix-chat-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "HUB", "class_name": "HubDO" },
+      { "name": "HASHER", "class_name": "HasherDO" },
+      { "name": "GUARD", "class_name": "GuardDO" }
+    ]
+  },
+  // The Free plan only supports SQLite-backed Durable Objects.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HubDO", "HasherDO", "GuardDO"] }],
+
+  // Daily cleanup of ended session rows.
+  "triggers": { "crons": ["17 3 * * *"] },
+
+  "observability": { "enabled": true },
+
+  // Non-secret settings. Secrets (DATABASE_URL, JWT_SECRET, ROOM_PASSWORD_PEPPER) are set with
+  // `wrangler secret put`, never written here.
+  "vars": {
+    "ENVIRONMENT": "production",
+    // Comma-separated list of the exact origins of your Vercel frontend (no trailing slash).
+    "CLIENT_ORIGINS": "https://YOUR-APP.vercel.app",
+    "COOKIE_SAMESITE": "none",
+    "SESSION_DAYS": "7"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "genix-chat",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Privacy-first ephemeral realtime chat. Messages live only in server memory.",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

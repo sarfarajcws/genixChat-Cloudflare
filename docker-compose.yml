@@ -1,0 +1,15 @@
+# Local PostgreSQL for development: docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: genix
+      POSTGRES_PASSWORD: genix
+      POSTGRES_DB: genix
+    ports:
+      - "5432:5432"
+    volumes:
+      - genix-pg:/var/lib/postgresql/data
+volumes:
+  genix-pg:
